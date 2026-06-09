@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Manager Dashboard</title>
+
+    <style>
+
+        body{
+            margin:0;
+            font-family:Arial;
+            display:flex;
+            height:100vh;
+        }
+
+        .sidebar{
+            width:250px;
+            background:#243b55;
+            color:white;
+            padding-top:20px;
+        }
+
+        .sidebar h2{
+            text-align:center;
+        }
+
+        .sidebar a{
+            display:block;
+            color:white;
+            text-decoration:none;
+            padding:15px;
+        }
+
+        .sidebar a:hover{
+            background:#141e30;
+        }
+
+        .content{
+            flex:1;
+            padding:30px;
+            background:#f4f4f4;
+        }
+
+        .card{
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            width:500px;
+        }
+
+		.approve-btn,
+		.reject-btn{
+		    text-decoration:none;
+		    color:white;
+		    padding:8px 12px;
+		    border-radius:6px;
+		    font-size:14px;
+		    display:inline-block;
+		    min-width:90px;
+		    text-align:center;
+		}
+
+		.approve-btn{
+		    background:#28a745;
+		}
+
+		.approve-btn:hover{
+		    background:#218838;
+		}
+
+		.reject-btn{
+		    background:#dc3545;
+		}
+
+		.reject-btn:hover{
+		    background:#c82333;
+		}
+		table{
+		    width:100%;
+		    border-collapse:collapse;
+		    background:white;
+		    margin-top:20px;
+		    border-radius:10px;
+		    overflow:hidden;
+		    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+		}
+
+		th{
+		    background:#243b55;
+		    color:white;
+		    padding:15px;
+		    font-size:14px;
+		    text-transform:uppercase;
+		    letter-spacing:0.5px;
+		}
+
+		td{
+		    padding:12px;
+		    text-align:center;
+		    border-bottom:1px solid #eee;
+		    font-size:14px;
+		}
+
+		tr:nth-child(even){
+		    background:#f9f9f9;
+		}
+
+		tr:hover{
+		    background:#eef4ff;
+		    transition:0.3s;
+		}
+
+		.content{
+		    flex:1;
+		    padding:30px;
+		    background:#f4f4f4;
+		    overflow-x:auto;
+		}
+		.header{
+		    display:flex;
+		    justify-content:flex-end;
+		    margin-bottom:20px;
+		}
+
+		.logout-btn{
+		    background:#dc3545;
+		    color:white;
+		    border:none;
+		    padding:10px 15px;
+		    border-radius:6px;
+		    cursor:pointer;
+		    font-size:14px;
+		}
+
+		.logout-btn:hover{
+		    background:#c82333;
+		}
+		.action-buttons{
+		    display:flex;
+		    flex-direction:column;
+		    align-items:center;
+		    gap:8px;
+		}
+		
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>Manager Panel</h2>
+
+        <a href="/manager/dashboard">🏠 Home</a>
+		<a href="/manager/profile">👤 Profile</a>
+		<a href="/manager/onboarding-request">📋 Onboarding Requests</a>
+
+    </div>
+
+    <!-- CONTENT -->
+
+	
+	<div class="content">
+
+		<div class="header">
+		    <form th:action="@{/logout}" method="post">
+		        <button type="submit" class="logout-btn">
+		            🚪 Logout
+		        </button>
+		    </form>
+		</div>
+	    <!-- HOME -->
+	    <div th:if="${page == 'home'}">
+
+	        <div class="card">
+	            <h2>Welcome Manager 👋</h2>
+	            <p>Welcome to Manager Dashboard</p>
+	        </div>
+
+	    </div>
+
+	    <!-- PROFILE -->
+	    <div th:if="${page == 'profile'}">
+
+	        <div class="card">
+	            <h2>Manager Profile</h2>
+
+	            <p>
+	                <b>Name:</b>
+	                <span th:text="${manager.firstName + ' ' + manager.lastName}"></span>
+	            </p>
+
+	            <p>
+	                <b>Email:</b>
+	                <span th:text="${manager.workEmail}"></span>
+	            </p>
+
+	            <p>
+	                <b>Role:</b>
+	                <span th:text="${manager.role.roleName}"></span>
+	            </p>
+
+	        </div>
+
+	    </div>
+
+	    <!-- ONBOARDING REQUESTS -->
+	    <div th:if="${page == 'requests'}">
+
+	        <h2>Pending Onboarding Requests</h2>
+
+	        <table border="1" cellpadding="10">
+
+	            <tr>
+					<th>ID</th>
+					<th>First Name</th>
+					<th>Last Name</th>
+					<th>Email</th>
+					<th>Phone</th>
+					<th>Role</th>
+					<th>Department</th>
+					<th>Designation</th>
+					<th>Location</th>
+					<th>Joining Date</th>
+					<th>Action</th>
+	            </tr>
+
+				<tr th:each="emp : ${employees}">
+				    <td th:text="${emp.id}"></td>
+				    <td th:text="${emp.firstName}"></td>
+				    <td th:text="${emp.lastName}"></td>
+				    <td th:text="${emp.workEmail}"></td>
+				    <td th:text="${emp.phoneNo}"></td>
+				    <td th:text="${emp.role.roleName}"></td>
+				    <td th:text="${emp.department.departmentName}"></td>
+
+				    <td th:text="${emp.designation}"></td>
+				    <td th:text="${emp.location}"></td>
+
+				    <td th:text="${#temporals.format(emp.joiningDate,'dd-MM-yyyy HH:mm')}"></td>
+
+					<td>
+					    <div class="action-buttons">
+
+					        <a th:href="@{'/manager/approve/' + ${emp.id}}"
+					           class="approve-btn">
+					            ✓ Approve
+					        </a>
+
+					        <a th:href="@{'/manager/reject/' + ${emp.id}}"
+					           class="reject-btn">
+					            ✗ Reject
+					        </a>
+
+					    </div>
+					</td>
+				</tr>
+
+	        </table>
+
+	    </div>
+
+	</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

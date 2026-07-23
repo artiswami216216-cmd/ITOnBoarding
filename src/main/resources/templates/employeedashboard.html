@@ -2,12 +2,124 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Employee Dashboard</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f4f4f4;
+            margin:0;
+            padding:30px;
+        }
+
+        .card{
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            margin-bottom:20px;
+            box-shadow:0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+        }
+
+        th{
+            background:#243b55;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            padding:12px;
+            border:1px solid #ddd;
+            text-align:center;
+        }
+		.topbar{
+		    display:flex;
+		    justify-content:flex-end;
+		    margin-bottom:20px;
+		}
+
+		.logout-btn{
+		    background:red;
+		    color:white;
+		    padding:10px 16px;
+		    border-radius:8px;
+		    text-decoration:none;
+		    font-weight:bold;
+		    display:inline-block;
+		}
+
+		.logout-btn:hover{
+		    background:darkred;
+		}
+
+    </style>
+
 </head>
+
 <body>
+	<div class="topbar">
+	    <a href="/logout" class="logout-btn">
+	        <i class="fa-solid fa-right-from-bracket"></i>
+	        Logout
+	    </a>
+	</div>
 
-<h1>Welcome Employee Dashboard 👋</h1>
+    <div class="card">
 
-<a href="/logout">Logout</a>
+        <h2>Welcome Employee 👋</h2>
+
+        <p>
+            <b>Name :</b>
+            <span th:text="${employee.firstName + ' ' + employee.lastName}"></span>
+        </p>
+
+        <p>
+            <b>Email :</b>
+            <span th:text="${employee.workEmail}"></span>
+        </p>
+
+        <p>
+            <b>Department :</b>
+            <span th:text="${employee.department.departmentName}"></span>
+        </p>
+
+        <p>
+            <b>Designation :</b>
+            <span th:text="${employee.designation}"></span>
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Allocated Assets</h2>
+
+        <table>
+
+            <tr>
+                <th>Asset Name</th>
+                <th>Asset Type</th>
+                <th>Allocated Date</th>
+            </tr>
+
+            <tr th:each="allocation : ${allocations}">
+
+                <td th:text="${allocation.asset.assetName}"></td>
+
+                <td th:text="${allocation.asset.assetType}"></td>
+
+                <td th:text="${allocation.allocatedDate}"></td>
+
+            </tr>
+
+        </table>
+
+    </div>
 
 </body>
 </html>

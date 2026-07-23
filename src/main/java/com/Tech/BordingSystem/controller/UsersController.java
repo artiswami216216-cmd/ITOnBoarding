@@ -106,20 +106,20 @@ public class UsersController {
     		model.addAttribute("users", usersService.getAllUsers());
     		return "dashboard";
     	}
-    	Users users = new Users();
-    	
-    	users.setId(userDTO.getId());
-    	
-     	users.setFirstName(userDTO.getFirstName());
-        users.setLastName(userDTO.getLastName());
-        users.setWorkEmail(userDTO.getWorkEmail());
-        users.setPhoneNo(userDTO.getPhoneNo());
-        users.setPassword(userDTO.getPassword());
-        users.setRole(userDTO.getRole());
-        users.setDepartment(userDTO.getDepartment());
-        users.setCreatedBy(userDTO.getCreatedBy());
-        users.setCreationDate(userDTO.getCreationDate());
-        
+    	Users users;
+
+    	if(userDTO.getId() != null) {
+    	    users = usersService.getById(userDTO.getId());
+    	} else {
+    	    users = new Users();
+    	}
+    	users.setFirstName(userDTO.getFirstName());
+    	users.setLastName(userDTO.getLastName());
+    	users.setWorkEmail(userDTO.getWorkEmail());
+    	users.setPhoneNo(userDTO.getPhoneNo());
+    	users.setPassword(userDTO.getPassword());
+    	users.setRole(userDTO.getRole());
+    	users.setDepartment(userDTO.getDepartment());
         
         String message = usersService.saveUser(users);
 

@@ -453,6 +453,15 @@
 		.reject-btn:hover{
 		    background:#c82333;
 		}
+		.completed-btn{
+		    background:#198754;
+		    color:white;
+		    padding:10px 16px;
+		    border-radius:8px;
+		    font-size:14px;
+		    font-weight:bold;
+		    display:inline-block;
+		}
 
     </style>
 </head>
@@ -618,6 +627,13 @@
 				        <i class="fa-solid fa-circle-check"></i>
 				        Approved
 				    </span>
+					
+					<!-- Onboarding Completed -->
+					<span th:if="${e.onboardingStatus == 'COMPLETED'}"
+					      class="completed-btn">
+					    <i class="fa-solid fa-circle-check"></i>
+					    Onboarding Completed
+					</span>
 
 				    <!-- Re-Onboarding -->
 				    <a th:if="${e.onboardingStatus == 'REJECTED'}"

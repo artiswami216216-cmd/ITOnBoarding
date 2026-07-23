@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin-System Dashboard</title>
+	<style>
+		body{
+		    margin:0;
+		    font-family:Arial, sans-serif;
+		    display:flex;
+		    min-height:100vh;
+		    background:#f4f4f4;
+		}
+
+		/* Sidebar */
+		.sidebar{
+		    width:250px;
+		    background:#243b55;
+		    color:white;
+		    padding-top:20px;
+		}
+
+		.sidebar h2{
+		    text-align:center;
+		    margin-bottom:30px;
+		}
+
+		.sidebar a{
+		    display:block;
+		    color:white;
+		    text-decoration:none;
+		    padding:15px 20px;
+		    font-size:16px;
+		}
+
+		.sidebar a:hover{
+		    background:#141e30;
+		}
+
+		/* Main Content */
+		.content{
+		    flex:1;
+		    padding:30px;
+		}
+
+		/* Welcome/Profile Card */
+		.card{
+		    background:white;
+		    padding:25px;
+		    border-radius:12px;
+		    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+		    max-width:500px;
+		}
+
+		.card h2{
+		    margin-top:0;
+		    color:#243b55;
+		}
+
+		.card p{
+		    font-size:16px;
+		    margin:15px 0;
+		}
+
+		/* Logout Button */
+		.header{
+		    display:flex;
+		    justify-content:flex-end;
+		    margin-bottom:20px;
+		}
+
+		.logout-btn{
+		    background:#dc3545;
+		    color:white;
+		    border:none;
+		    padding:10px 15px;
+		    border-radius:6px;
+		    cursor:pointer;
+		    font-size:14px;
+		}
+
+		.logout-btn:hover{
+		    background:#c82333;
+		}
+		table{
+		    width:100%;
+		    border-collapse:collapse;
+		    background:white;
+		    margin-top:20px;
+		}
+
+		th{
+		    background:#243b55;
+		    color:white;
+		    padding:12px;
+		}
+
+		td{
+		    padding:12px;
+		    text-align:center;
+		    border-bottom:1px solid #ddd;
+		}
+
+		.allocate-btn{
+		    text-decoration:none;
+		    background:#007bff;
+		    color:white;
+		    padding:8px 12px;
+		    border-radius:6px;
+		}
+
+		.allocate-btn:hover{
+		    background:#0056b3;
+		}
+		select{
+		    width:100%;
+		    padding:10px;
+		    border-radius:6px;
+		    margin-top:10px;
+		}
+
+		.allocate-btn{
+		    background:#28a745;
+		    color:white;
+		    border:none;
+		    padding:10px 15px;
+		    border-radius:6px;
+		    cursor:pointer;
+		}
+
+		.allocate-btn:hover{
+		    background:#28a745;
+		}
+		.reallocate-btn{
+		    background:#34495e;
+		    color:white;
+		    text-decoration:none;
+		    padding:10px 15px;
+		    border-radius:6px;
+		    display:inline-block;
+		}
+
+		.reallocate-btn:hover{
+		    background:#2c3e50;
+		}
+
+	</style>
+</head>
+<body>
+		
+	<div class="sidebar">
+		<h2>Admin System</h2>
+		<a href="/admin-system/dashboard">🏠 Home</a>
+		<a href="/admin-system/profile">  👤 Profile</a>
+		<a href="/admin-system/assets"> 💻 Asset Allocation</a>
+	</div>
+	
+	<div class="content">
+
+	    <div class="header">
+	        <form th:action="@{/logout}" method="post">
+	            <button type="submit" class="logout-btn">
+	                🚪 Logout
+	            </button>
+	        </form>
+	    </div>
+	
+	
+		<div th:if="${page == 'home'}">
+
+		    <div class="card">
+		        <h2>Welcome Admin System 👋</h2>
+		        <p>Admin System Dashboard</p>
+		    </div>
+		</div>
+	
+	<div th:if="${page == 'profile'}">
+		<div class="card">
+			<h2>Admin Profile</h2>
+			<p>
+				<b>Name:</b>
+				<span th:text="${admin.firstName + ' ' + admin.lastName}"></span>
+			</p>
+			<p>
+				<b>Email:</b>
+				<span th:text="${admin.workEmail}"></span>
+			</p>
+			<p>
+			    <b>Role:</b>
+			    <span th:text="${admin.role.roleName}"></span>
+			</p>
+		</div>
+	</div>
+	
+	
+	<div th:if="${page == 'assets'}">
+		
+		<div th:if="${successMessage}"
+		     style="background:#d4edda;
+		            color:#155724;
+		            padding:15px;
+		            border-radius:10px;
+		            margin-bottom:20px;
+		            font-weight:bold;
+		            text-align:center;
+		            font-size:18px;">
+
+		    <span th:text="${successMessage}"></span>
+
+		</div>
+	    <h2>Approved Employees</h2>
+
+	    <table border="1">
+
+	        <tr>
+	            <th>ID</th>
+	            <th>Name</th>
+	            <th>Email</th>
+	            <th>Phone No</th>
+	            <th>Department</th>
+	            <th>Action</th>
+	        </tr>
+
+	        <tr th:each="emp : ${employees}">
+
+	            <td th:text="${emp.id}"></td>
+
+	            <td th:text="${emp.firstName + ' ' + emp.lastName}"></td>
+
+	            <td th:text="${emp.workEmail}"></td>
+
+	            <td th:text="${emp.phoneNo}"></td>
+
+	            <td th:text="${emp.department.departmentName}"></td>
+
+				<td>
+
+				    <!-- First Time Allocation -->
+				    <a th:if="${emp.onboardingStatus == 'APPROVED'}"
+				       th:href="@{'/admin-system/allocate/' + ${emp.id}}"
+				       class="allocate-btn">
+
+				        🚀 Asset Allocation
+
+				    </a>
+
+				    <!-- Re Allocation -->
+				    <a th:if="${emp.onboardingStatus == 'COMPLETED'}"
+				       th:href="@{'/admin-system/allocate/' + ${emp.id}}"
+				       class="reallocate-btn">
+
+				        🔄 Re-Allocate Asset
+
+				    </a>
+
+				</td>
+
+	        </tr>
+
+	    </table>
+	</div>
+	
+	<div th:if="${page == 'allocateForm'}">
+		<div class="card">
+			<h2>Asset Allocation</h2>
+			<form th:action="@{/admin-system/allocate}"method="post">
+				<input type="hidden"	name="employeeId"th:value="${employee.id}">
+				<p>
+					<b>Employee:</b>
+                    <span th:text="${employee.firstName + ' ' + employee.lastName}">
+					</span>
+				</p> 
+				<div th:if="${allocatedAssets != null and !allocatedAssets.isEmpty()}">
+
+				    <h3>Already Allocated Assets</h3>
+
+				    <ul>
+
+				        <li th:each="allocation : ${allocatedAssets}">
+
+				            <span th:text="${allocation.asset.assetName}"></span>
+
+				            <span style="color:red;"> (Previously Allocated)</span>
+
+				        </li>
+
+				    </ul>
+
+				</div>
+				<label>Select Assets:</label>
+
+				<div th:each="asset : ${assets}">
+
+				    <input type="checkbox"
+				           name="assetIds"
+				           th:value="${asset.id}">
+
+				    <span th:text="${asset.assetName}"></span>
+
+				    <br>
+
+				</div>
+				<br><br>
+				<button type="submit" class="allocate-btn">
+					Allocate
+				</button>
+			</form>
+		</div>
+	</div>
+	
+</div>	
+	
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

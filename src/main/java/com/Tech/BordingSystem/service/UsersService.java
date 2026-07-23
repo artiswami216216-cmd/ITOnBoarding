@@ -41,12 +41,28 @@ public class UsersService {
 	    	    return "Phone Number already Exists";
 	    	}
 	    if(users.getId() == null) {
+
+	        // New User
 	        users.setPassword(passwordEncoder.encode(users.getPassword()));
+
 	    }
 	    else {
+
 	        Users existingUser = userRepository.findById(users.getId())
 	                .orElseThrow(() -> new RuntimeException("User not found"));
-                   users.setPassword(existingUser.getPassword());
+
+	        // Agar naya password diya hai
+	        if(users.getPassword() != null &&
+	           !users.getPassword().trim().isEmpty()) {
+
+	            users.setPassword(passwordEncoder.encode(users.getPassword()));
+
+	        }
+	        else {
+
+	            // Password field blank hai to purana password rakho
+	            users.setPassword(existingUser.getPassword());
+	        }
 	    }
 
 	 // role validation

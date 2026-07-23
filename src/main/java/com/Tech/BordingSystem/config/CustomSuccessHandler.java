@@ -44,6 +44,10 @@ public class CustomSuccessHandler implements AuthenticationSuccessHandler{
 				response.sendRedirect("/employee/dashboard");
 				return;
 			}
+			else if(role.equals("ROLE_ADMIN_SYSTEM")) {
+				response.sendRedirect("/admin-system/dashboard");
+				return;
+			}
 	}
 		 response.sendRedirect("/login");
 }

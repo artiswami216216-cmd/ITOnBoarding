@@ -35,6 +35,9 @@ public class SecurityConfig {
 
 	                .requestMatchers("/employee/**")
 	                .hasRole("EMPLOYEE")
+	                
+	                .requestMatchers("/admin-system/**")
+	                .hasRole("ADMIN_SYSTEM")
 
 	                .anyRequest().authenticated()
 	            )

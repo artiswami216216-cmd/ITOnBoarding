@@ -16,10 +16,14 @@ public class CustomUserDetailsService implements UserDetailsService{
 	
 	@Override 
 	public UserDetails loadUserByUsername(String workEmail) {
+		
+		System.out.println("Trying login with: " + workEmail); //
 
 	    Users users = userRepository.findByWorkEmail(workEmail)
 	            .orElseThrow(() -> new UsernameNotFoundException("Users not found"));
 
+	    System.out.println("User Found: " + users.getWorkEmail()); //
+	    System.out.println("Role: " + users.getRole().getRoleName());//
 	   
 	    String roleName =users.getRole().getRoleName();
 
@@ -33,5 +37,7 @@ public class CustomUserDetailsService implements UserDetailsService{
 	            .roles(roleName.replace("ROLE_", ""))
 	            .build();
 	}
+	
+	
 
 }

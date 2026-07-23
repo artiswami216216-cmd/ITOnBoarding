@@ -25,4 +25,6 @@ public interface UsersRepository extends JpaRepository<Users,Long>{
 	 Optional<Users> findFirstByRole_RoleName(String roleName);
 	 List<Users> findByOnboardingStatus(String status);
 	 
+	 List<Users> findByOnboardingStatusIn(List<String> status);
+	 
 }
